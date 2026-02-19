@@ -1,0 +1,212 @@
+body {
+    background-color: rgb(3, 114, 197);
+    color: rgb(0, 61, 138);
+    font-family: Arial, sans-serif; 
+    margin: 0;
+    padding: 0;
+}
+
+
+h1, h2, h3 {
+    font-family: 'Rubik Distressed', cursive; 
+    font-weight: normal;
+}
+
+h2 {
+    font-variant: small-caps; 
+}
+
+
+#kartyak {
+    counter-reset: sectionCounter;
+}
+
+
+.szekcio h2::before {
+    counter-increment: sectionCounter;
+    content: counter(sectionCounter) ". ";
+}
+
+
+.header {
+    height: 400px;
+    background-image: url('/images/banner.png');
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header h1 {
+    color: white;
+    font-size: 2rem; 
+    border: 2px solid white;
+    padding: 10px 30px;
+    margin: 0;
+}
+
+
+.main-container {
+    background-color: white;
+    width: 100%; 
+    margin: 0 auto;
+    padding: 20px;
+    box-shadow: 15px 15px 0 rgb(0, 61, 138); 
+}
+
+
+.filter-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.filter {
+    background-color: rgba(0, 61, 138, 0.1); 
+    color: rgb(0, 61, 138);
+    padding: 12px 20px;
+    border-radius: 50px; 
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filter.active {
+    background-color: rgb(0, 61, 138);
+    color: white;
+}
+
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 25px;
+    align-items: start; 
+    margin-bottom: 40px;
+}
+
+.kartya {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+    transition: transform 0.5s ease, box-shadow 0.5s ease; 
+}
+
+.kartya:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 10px 20px rgba(0, 61, 138, 0.4); 
+}
+
+.kartya img {
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    object-fit: cover;
+}
+
+.kartya-body {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.kartya-body h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    min-height: 2.5em; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.kartya-body p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+
+.calc-section {
+    background-color: #f9f9f9;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px; 
+}
+
+.btn-submit {
+    background-color: rgb(0, 61, 138);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-submit:hover {
+    background-color: rgba(0, 61, 138, 0.9); 
+}
+
+
+dialog {
+    border: 2px solid rgb(0, 61, 138);
+    border-radius: 10px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4); 
+}
+
+.close-dialog {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: rgb(0, 61, 138);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+
+@media (min-width: 750px) {
+    .main-container { width: 80%; }
+    .header h1 { font-size: 3rem; }
+    .filter-wrapper { 
+        flex-direction: row; 
+        justify-content: space-between; 
+        flex-wrap: wrap; 
+    }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+    .product-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.footer {
+    background-color: rgb(0, 61, 138);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
